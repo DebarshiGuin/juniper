@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Juniper Advisory</title>
+    <meta
+      name="description"
+      content="Choose an advisor and reserve a half-hour conversation. An interactive scheduling demo for a fictional Alberta practice."
+    />
+    <link rel="icon" href="/assets/mark.svg" />
+    <link rel="stylesheet" href="/site.css" />
+    <script type="module" src="/public.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to main content</a>
+    <header>
+      <div class="wide bar">
+        <a class="brand" href="#home"
+          ><img src="/assets/mark.svg" alt="" />Juniper
+          <small>Advisory</small></a
+        >
+        <button
+          class="menu"
+          aria-label="Toggle navigation"
+          aria-controls="nav"
+          aria-expanded="false"
+        >
+          <i data-icon="menu"></i>
+        </button>
+        <nav id="nav" aria-label="Primary">
+          <a href="#home">Home</a><a href="#services">Services</a
+          ><a href="#team">Our team</a><a href="#about">About</a
+          ><a href="#manage">Manage booking</a>
+        </nav>
+        <a class="btn dark" href="#booking"
+          >Book a session <i data-icon="arrow"></i
+        ></a>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <p id="offline" role="alert" class="wide error" hidden>
+        We couldn’t load the schedule.
+        <button id="retry" class="link">Try again</button>
+      </p>
+      <section id="home" class="page">
+        <div class="wide hero">
+          <div class="intro">
+            <div class="kicker">
+              <span class="dot"></span> One-on-one advisory
+            </div>
+            <h1>Make time for<br /><em>what’s next.</em></h1>
+            <p>
+              Talk through a decision, map out a plan, or get a fresh
+              perspective in 30 minutes with a Juniper advisor.
+            </p>
+            <div class="actions">
+              <a class="btn" href="#booking"
+                >Find a time <i data-icon="arrow"></i></a
+              ><a class="link" href="#services"
+                >Explore services <i data-icon="right"></i
+              ></a>
+            </div>
+            <div class="hours">
+              <i data-icon="clock"></i>
+              <div>
+                <strong>Monday to Friday</strong
+                ><span>9 am – 5 pm · Alberta Mountain Time</span>
+              </div>
+            </div>
+          </div>
+          <div class="portrait">
+            <img
+              src="/assets/meeting.jpg"
+              alt="Advisors discussing a plan across a table"
+              fetchpriority="high"
+            />
+            <a href="#booking" class="float"
+              ><span class="tile"><i data-icon="calendar"></i></span>
+              <div>
+                <small>Next available session</small
+                ><strong id="next">Check the calendar</strong>
+              </div>
+              <i data-icon="arrow"></i
+            ></a>
+          </div>
+        </div>
+        <div class="strip">
+          <div class="wide perks">
+            <span><i data-icon="clock"></i>30-minute sessions</span
+            ><span><i data-icon="people"></i>Three advisors</span
+            ><span><i data-icon="calendar"></i>Live availability</span
+            ><span><i data-icon="rotate"></i>Easy cancellation</span>
+          </div>
+        </div>
+        <div class="wrap space">
+          <div class="row">
+            <div>
+              <div class="kicker">Our services</div>
+              <h2>Where would you like to start?</h2>
+            </div>
+            <a class="link" href="#services"
+              >All services <i data-icon="right"></i
+            ></a>
+          </div>
+          <div class="cards services"></div>
+        </div>
+        <div class="wrap split">
+          <img
+            loading="lazy"
+            src="/assets/studio.jpg"
+            alt="Colleagues sharing notes at a table"
+          />
+          <div>
+            <div class="kicker">How it works</div>
+            <h2>From a question to a plan.</h2>
+            <ol>
+              <li>Pick a service and an advisor.</li>
+              <li>Choose an opening and enter your details.</li>
+              <li>Save your reference in case plans change.</li>
+            </ol>
+            <a href="#about" class="link"
+              >About Juniper <i data-icon="arrow"></i
+            ></a>
+          </div>
+        </div>
+        <div class="banner">
+          <h2>Let’s set aside half an hour.</h2>
+          <a class="btn" href="#booking"
+            >Book a session <i data-icon="arrow"></i
+          ></a>
+        </div>
+      </section>
+      <section class="wrap page space" id="services" hidden>
+        <div class="kicker">Services</div>
+        <h1>Choose your <em>session.</em></h1>
+        <p>
+          Each appointment lasts 30 minutes. All three advisors offer every
+          service.
+        </p>
+        <div class="cards services"></div>
+        <div class="faq">
+          <h2>Common questions</h2>
+          <details>
+            <summary>When can we meet?</summary>
+            <p>
+              Choose any available half hour on a weekday between 9 am and 5 pm
+              Mountain Time, up to 30 days ahead.
+            </p>
+          </details>
+          <details>
+            <summary>Can I request a specific advisor?</summary>
+            <p>
+              Yes. Choose someone on the team page or change the advisor when
+              booking to see their calendar.
+            </p>
+          </details>
+          <details>
+            <summary>Where is my confirmation?</summary>
+            <p>
+              Your receipt appears immediately after booking. Save the private
+              reference before leaving. This demo doesn’t send email.
+            </p>
+          </details>
+          <details>
+            <summary>How do I change my time?</summary>
+            <p>
+              Use <a class="link" href="#manage">Manage booking</a> to cancel
+              your upcoming session, then pick a new opening.
+            </p>
+          </details>
+        </div>
+      </section>
+      <section class="wrap page space" id="team" hidden>
+        <div class="kicker">Our team</div>
+        <h1>Meet your <em>advisors.</em></h1>
+        <p>Choose who you’d like to work with. These profiles are fictional.</p>
+        <div class="cards" id="advisors"></div>
+      </section>
+      <section class="wrap page space" id="about" hidden>
+        <div class="kicker">About Juniper</div>
+        <h1>Advice starts with <em>listening.</em></h1>
+        <div class="split">
+          <img
+            src="/assets/studio.jpg"
+            alt="People comparing notes in a studio"
+            loading="lazy"
+          />
+          <div>
+            <h2>A little time to think.</h2>
+            <p>
+              Juniper is a fictional advisory practice in Alberta. Our advisors
+              help people think through choices, set priorities and review
+              progress.
+            </p>
+            <p>
+              This portfolio demo lets you try the entire booking process. Use
+              fictional details. Reservations only appear in this app and no
+              email is sent.
+            </p>
+            <a class="btn" href="#booking"
+              >Try booking <i data-icon="arrow"></i
+            ></a>
+          </div>
+        </div>
+        <div class="cards">
+          <article>
+            <h3>Choose your advisor</h3>
+            <p>Each advisor offers the full range of sessions.</p>
+          </article>
+          <article>
+            <h3>Reserve a time</h3>
+            <p>Once you confirm, your advisor’s slot is yours alone.</p>
+          </article>
+          <article>
+            <h3>Change your plans</h3>
+            <p>
+              Your private reference lets you free the time before the session
+              starts.
+            </p>
+          </article>
+        </div>
+      </section>
+      <section class="wrap page space" id="booking" hidden>
+        <div class="kicker">Book a session</div>
+        <h1>Find a time <em>to talk.</em></h1>
+        <div class="steps">
+          <span aria-current="step">1 &nbsp; Session</span
+          ><span>2 &nbsp; Details</span><span>3 &nbsp; Confirmation</span>
+        </div>
+        <form class="columns" id="reserve">
+          <div class="panel">
+            <h2>Session &amp; time</h2>
+            <p>All times are in Alberta Mountain Time.</p>
+            <label>Service<select id="service" required></select></label>
+            <p id="explain"></p>
+            <div class="fields">
+              <label>Advisor<select id="provider" required></select></label
+              ><label>Date<input type="date" id="date" required /></label>
+            </div>
+            <h3>Available times</h3>
+            <div
+              class="slots"
+              id="times"
+              role="group"
+              aria-label="Session times"
+            ></div>
+            <p role="status" id="slotNote"></p>
+          </div>
+          <div class="panel tint">
+            <div class="kicker">Your session · 30 minutes</div>
+            <h2 id="choice"></h2>
+            <dl>
+              <dt>Advisor</dt>
+              <dd id="who"></dd>
+              <dt>Date</dt>
+              <dd id="when"></dd>
+              <dt>Time</dt>
+              <dd id="hour"></dd>
+            </dl>
+            <h3>Contact details</h3>
+            <label
+              >Full name<input
+                id="name"
+                autocomplete="name"
+                required
+                minlength="2"
+                maxlength="100"
+                placeholder="Sam Taylor"
+            /></label>
+            <label
+              >Email address<input
+                type="email"
+                id="email"
+                required
+                maxlength="254"
+                autocomplete="email"
+                placeholder="sam@example.com"
+            /></label>
+            <p>
+              Use fictional details. Save the reference on the next screen. No
+              email will be sent.
+            </p>
+            <button class="btn" id="confirm" disabled>
+              Confirm booking <i data-icon="arrow"></i>
+            </button>
+            <p role="status" id="bookNote"></p>
+          </div>
+        </form>
+      </section>
+      <section class="page narrow space" id="receipt" hidden>
+        <div class="panel">
+          <div class="kicker">Appointment confirmed</div>
+          <h1>You’re <em>booked.</em></h1>
+          <p id="summary"></p>
+          <label
+            >Private booking reference<input readonly id="reference" /></label
+          ><button class="btn" id="copy">Copy reference</button>
+          <p role="status" id="copied"></p>
+          <p>
+            Save this code now. Anyone with it can cancel your session. We won’t
+            email a copy.
+          </p>
+          <a href="#booking" class="link"
+            >Book another session <i data-icon="right"></i
+          ></a>
+        </div>
+      </section>
+      <section class="page wrap space" id="manage" hidden>
+        <div class="kicker">Manage booking</div>
+        <h1>Change of <em>plans?</em></h1>
+        <div class="columns">
+          <form id="cancel" class="panel">
+            <h2>Cancel a session</h2>
+            <label
+              >Booking reference<input
+                required
+                id="code"
+                minlength="32"
+                maxlength="32"
+                autocomplete="off"
+                placeholder="32-character code" /></label
+            ><button class="btn">
+              Cancel appointment <i data-icon="right"></i>
+            </button>
+            <p role="status" id="result"></p>
+          </form>
+          <div class="panel tint">
+            <h3>Need another time?</h3>
+            <p>
+              Enter the private code from your confirmation page before your
+              appointment starts. Cancelling frees the time immediately. You can
+              then make another booking.
+            </p>
+            <a class="link" href="#booking"
+              >View openings <i data-icon="arrow"></i
+            ></a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wide row">
+        <a class="brand" href="#home"
+          ><img src="/assets/mark.svg" alt="" />Juniper
+          <small>Advisory</small></a
+        >
+        <div class="actions">
+          <a href="#services">Services</a><a href="#team">Our team</a
+          ><a href="#manage">Manage booking</a
+          ><a href="#booking">Book a session</a>
+        </div>
+      </div>
+      <div class="wide row">
+        <span>Fictional practice · Portfolio demo · Alberta, Canada</span
+        ><a class="link" href="/staff.html"
+          >Staff workspace <i data-icon="arrow"></i
+        ></a>
+      </div>
+    </footer>
+  </body>
+</html>

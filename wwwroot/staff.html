@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Staff workspace | Juniper Advisory</title>
+    <link rel="icon" href="/assets/mark.svg" />
+    <link rel="stylesheet" href="/site.css" />
+    <script type="module" src="/staff.js"></script>
+  </head>
+  <body class="staff">
+    <header>
+      <div class="wide bar">
+        <a class="brand" href="/"
+          ><img src="/assets/mark.svg" alt="" />Juniper <small>Staff</small></a
+        >
+        <a class="link" href="/">Public site <i data-icon="arrow"></i></a>
+        <button class="btn dark" id="logout" hidden>Sign out</button>
+      </div>
+    </header>
+    <main>
+      <section class="narrow space" id="access">
+        <form class="panel" id="login">
+          <div class="kicker">Staff workspace</div>
+          <h1>Welcome <em>back.</em></h1>
+          <p>Sign in to manage appointments and hours.</p>
+          <label
+            >Username<input
+              id="username"
+              required
+              value="staff"
+              autocomplete="username"
+          /></label>
+          <label
+            >Password<input
+              type="password"
+              id="password"
+              required
+              autocomplete="current-password"
+          /></label>
+          <button class="btn" id="enter" disabled>
+            Sign in <i data-icon="right"></i>
+          </button>
+          <button class="btn ghost" id="guest" type="button" hidden>
+            Try the staff demo
+          </button>
+          <p id="loginMsg" role="status"></p>
+          <p>For local setup, see the staff access section in the README.</p>
+        </form>
+      </section>
+      <section class="wide space" id="desk" hidden>
+        <div class="row">
+          <div>
+            <div class="kicker">Staff workspace</div>
+            <h1>Advisor <em>schedule.</em></h1>
+            <p>All times are in Alberta Mountain Time.</p>
+          </div>
+          <strong id="session"></strong>
+        </div>
+        <p id="demoHint" hidden>
+          Guest access hides visitor details. You can cancel sample appointments
+          and edit demo blocks.
+        </p>
+        <div class="tabs">
+          <button id="visits" aria-pressed="true">Appointments</button
+          ><button id="hours" aria-pressed="false">Advisor availability</button>
+        </div>
+        <section id="schedule">
+          <form id="filters" class="filters">
+            <label>From<input type="date" id="from" required /></label
+            ><label>To<input type="date" id="to" required /></label>
+            <label>Advisor<select id="person"></select></label>
+            <label
+              >Status<select id="status">
+                <option value="all">All statuses</option>
+                <option value="active">Upcoming</option>
+                <option value="completed">Completed</option>
+                <option value="cancelled">Cancelled</option>
+              </select></label
+            >
+            <button class="btn">Apply filters</button>
+          </form>
+          <div class="stats">
+            <div>Total<b id="total">—</b></div>
+            <div>Upcoming<b id="upcoming">—</b></div>
+            <div>Completed<b id="completed">—</b></div>
+            <div>Cancelled<b id="cancelled">—</b></div>
+          </div>
+          <div class="panel table">
+            <h2>Appointments</h2>
+            <p role="status" id="rowsMsg"></p>
+            <div class="scroll">
+              <table aria-label="Appointments" id="list">
+                <thead>
+                  <tr>
+                    <th>Client</th>
+                    <th>Session</th>
+                    <th>Advisor</th>
+                    <th>Date and time (MT)</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="rows"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+        <section id="availability" hidden>
+          <div class="columns two">
+            <div class="panel">
+              <h2>Block a half hour</h2>
+              <div class="fields">
+                <label>Advisor<select id="advisor"></select></label>
+                <label>Date<input id="day" type="date" required /></label>
+              </div>
+              <div
+                class="slots"
+                id="times"
+                role="group"
+                aria-label="Available slots"
+              ></div>
+              <p role="status" id="openMsg"></p>
+              <form id="blockForm">
+                <label
+                  >Internal reason<input
+                    required
+                    minlength="2"
+                    maxlength="100"
+                    id="reason"
+                    placeholder="Planning meeting" /></label
+                ><button class="btn" disabled id="blockBtn">
+                  Block selected time
+                </button>
+              </form>
+              <p role="status" id="blockMsg"></p>
+            </div>
+            <div class="panel tint">
+              <h2>Blocked time</h2>
+              <p>Only staff can see reasons for time off.</p>
+              <div id="blocks"></div>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+    <dialog id="check" aria-labelledby="ask">
+      <h2 id="ask">Cancel this session?</h2>
+      <p id="details"></p>
+      <p>This frees the time immediately. No email will be sent.</p>
+      <div class="actions">
+        <button class="btn ghost" id="keep" autofocus>Keep session</button
+        ><button class="btn" id="remove">Cancel appointment</button>
+      </div>
+      <p role="status" id="changeMsg"></p>
+    </dialog>
+  </body>
+</html>
