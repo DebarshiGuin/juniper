@@ -3,6 +3,7 @@
   <h1>Juniper</h1>
   <p><strong>Appointment booking and staff scheduling for a small advisory practice</strong></p>
   <p>
+    <a href="https://github.com/DebarshiGuin/juniper/actions/workflows/ci.yml"><img alt="Build, test and deployment status" src="https://github.com/DebarshiGuin/juniper/actions/workflows/ci.yml/badge.svg?branch=main"></a>
     <img alt="ASP.NET Core 10" src="https://img.shields.io/badge/ASP.NET_Core-10-512BD4?style=flat">
     <img alt="Entity Framework Core" src="https://img.shields.io/badge/EF_Core-10-10684f?style=flat">
     <img alt="SQLite and SQL Server" src="https://img.shields.io/badge/SQLite_%2B_SQL_Server-163e38?style=flat">
@@ -11,14 +12,16 @@
 </div>
 
 <!-- juniper-links -->
-**[Run locally](#run-locally)** · [Architecture](docs/architecture.md) · [API](docs/api.md) · [Deployment](docs/deployment.md)
+**[Live demo](https://juniper.doasp.net/)** · [Run locally](#run-locally) · [Architecture](docs/architecture.md) · [API](docs/api.md) · [Deployment](docs/deployment.md)
 <!-- /juniper-links -->
+
+Visitors can choose an advisor, book a 30-minute appointment and cancel with a private reference. Staff manage appointments and block time on the same calendar.
+
+**Try the demo** · [Book a session](https://juniper.doasp.net/#booking) using fictional details such as `visitor@example.com`. Times are shown in Alberta local time. Save the reference on the confirmation screen, then [cancel the booking](https://juniper.doasp.net/#manage) to free the slot. The demo sends no email.
 
 ![Juniper home page with the next available appointment and a link to choose a time](docs/images/home.png)
 
-Juniper lets visitors choose an advisor, book a half-hour appointment and cancel with a private reference. Staff manage the same calendar, so time blocked for a meeting immediately becomes unavailable to customers.
-
-The scheduling API handles a race that a calendar view alone cannot prevent. If two people choose the same slot, the database accepts one reservation and the API returns **409 Conflict** to the other client. The booking page refreshes the available times so the visitor can choose again.
+If two people choose the same slot, the database accepts one reservation. The API returns **409 Conflict** to the other visitor and the booking page refreshes the available times.
 
 ## Explore the app
 
@@ -57,7 +60,7 @@ dotnet run --urls http://localhost:5080
 2. Open [the staff workspace](http://localhost:5080/staff.html). The local username is `staff`. The first launch generates a password in `App_Data/staff-password.txt`.
 3. Find the appointment, then cancel it from [Manage booking](http://localhost:5080/#manage). Check that the time is available again.
 
-This is a portfolio application for a fictional practice. No confirmation email is sent. Use sample contact details only.
+The public demo keeps staff access restricted. To explore the staff dashboard without a password, run the seeded demo locally.
 
 <details>
 <summary>Run a seeded staff demo or a Docker container</summary>
@@ -93,7 +96,7 @@ python tests/browser.py
 
 Run the API suite first to build the Release binaries. The tests require Python 3.10 or later.
 
-[GitHub Actions](.github/workflows/ci.yml) tests pull requests and pushes to `main`. After the checks pass on `main`, a Windows runner publishes the app to IIS using Web Deploy. See the [deployment guide](docs/deployment.md) for configuration and verification.
+[GitHub Actions](.github/workflows/ci.yml) tests pull requests and pushes to `main`. After the checks pass on `main`, a Windows runner publishes the app to IIS on MonsterASP.NET using Web Deploy. See the [deployment guide](docs/deployment.md) for configuration and verification.
 
 ## License and credits
 
