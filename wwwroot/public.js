@@ -8,6 +8,7 @@ import {
   clock,
   fill,
   range,
+  setDate,
   note,
   renderTimes,
 } from "./common.js";
@@ -123,7 +124,7 @@ function update() {
   note("explain", service.description);
   note("who", el("provider").selectedOptions[0].text);
   note("when", pretty(el("date").value));
-  note("hour", selected ? clock(selected) + " MT" : "Select a time");
+  note("hour", selected ? clock(selected) + " IST" : "Select a time");
   el("confirm").disabled = !selected || busy;
   const step = selected
     ? el("name").validity.valid && el("email").validity.valid
@@ -175,19 +176,19 @@ async function soon(initial = false) {
     const first = await api("next");
     if (ticket !== search) return;
     if (!first.id) {
-      note("next", "No openings this month");
+      note("next", "No slots in the next 30 days");
       return;
     }
     opening = first;
-    note("next", pretty(first.date) + " · " + clock(first.time) + " MT");
-    if (initial && version === 0) el("date").value = first.date;
+    note("next", pretty(first.date) + " · " + clock(first.time) + " IST");
+    if (initial && version === 0) setDate("date", first.date);
   } catch {
     if (ticket === search) note("next", "View calendar");
   }
 }
 document.querySelector(".float").onclick = () => {
   if (!opening) return;
-  el("date").value = opening.date;
+  setDate("date", opening.date);
   el("provider").value = opening.id;
 };
 async function init() {
@@ -198,7 +199,7 @@ async function init() {
     range("date", catalog);
     const d = day(catalog.today);
     while ([0, 6].includes(d.getUTCDay())) d.setUTCDate(d.getUTCDate() + 1);
-    el("date").value = d.toISOString().slice(0, 10);
+    setDate("date", d.toISOString().slice(0, 10));
     document
       .querySelectorAll(".services")
       .forEach((root) => cards(root, catalog.services, "service"));
@@ -234,7 +235,7 @@ el("reserve").onsubmit = async (e) => {
     el("choice").textContent,
     el("who").textContent,
     pretty(selected),
-    clock(selected) + " MT",
+    clock(selected) + " IST",
   ].join(" · ");
   busy = true;
   el("reserve").inert = true;

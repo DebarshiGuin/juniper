@@ -269,7 +269,7 @@ h1 {
   margin: 14px 0 22px;
 }
 .hero h1 {
-  font-size: clamp(68px, 7.55vw, 114px);
+  font-size: clamp(58px, 7.15vw, 108px);
   line-height: 0.94;
   margin: 23px 0;
 }
@@ -335,7 +335,7 @@ p {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  border-radius: var(--radius) 100px var(--radius) var(--radius);
+  border-radius: 49% 49% 18px 18px / 35% 35% 18px 18px;
   object-position: 50% center;
 }
 .float {
@@ -464,7 +464,7 @@ article .link {
   margin-bottom: 36px;
 }
 article:nth-child(2) .avatar {
-  background: var(--lime);
+  background: var(--marigold);
   color: var(--ink);
 }
 article:nth-child(3) .avatar {
@@ -496,7 +496,7 @@ ol {
   color: var(--surface);
 }
 .banner .btn {
-  background: var(--lime);
+  background: var(--marigold);
   color: var(--ink);
 }
 .banner .btn:hover {
@@ -838,7 +838,7 @@ td small {
     padding: 38px 0 54px;
   }
   .hero h1 {
-    font-size: clamp(64px, 13vw, 90px);
+    font-size: clamp(52px, 15.5vw, 84px);
   }
   .hours {
     margin-top: 24px;
@@ -846,10 +846,7 @@ td small {
   }
   .portrait {
     min-height: 0;
-    aspect-ratio: 1.35;
-  }
-  .portrait img {
-    border-radius: 16px 60px 16px 16px;
+    aspect-ratio: 1.18;
   }
   .float {
     width: 92%;
@@ -1017,9 +1014,6 @@ td small {
   .float > svg {
     display: none;
   }
-  .hero h1 {
-    font-size: 56px;
-  }
   .hero .actions {
     gap: 12px;
   }
@@ -1045,4 +1039,73 @@ td small {
 @media (max-width:365px) {
 .staff .bar>.link {display:none}
 .staff .bar .btn {margin-left:auto}
+}
+
+/* A block-print border inspired by the riverfront illustration. */
+.strip::before, .banner::before {
+  content: "";
+  display: block;
+  height: 8px;
+  background: url("assets/border.svg") center repeat-x;
+}
+.banner {
+  padding-top: 0;
+}
+.banner::before {
+  margin: 0 -5.55% 64px;
+}
+.hero .dot {
+  background: var(--marigold);
+  box-shadow: 0 0 0 3px var(--accent);
+}
+.strip {
+  border-top: none;
+}
+.perks svg, .hours svg {
+  color: #22615b;
+}
+@media (max-width: 540px) {
+  .hero { padding-top: 28px; gap: 22px; }
+  .hero h1 { margin: 16px 0; }
+  .hero .actions { margin-top: 18px; }
+  .hours { margin-top: 18px; padding-top: 12px; }
+  .float { bottom: -14px; }
+}
+@media (max-width: 365px) {
+  .float { padding-inline: 10px; gap: 9px; }
+  .float strong { font-size: 13px; }
+  .steps { gap: 6px; }
+}
+.date-field {
+  position: relative;
+  display: block;
+  margin-top: 7px;
+}
+.date-field input {
+  margin: 0;
+}
+.date-display {
+  position: absolute;
+  inset: 1px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--surface);
+  padding-inline: 12px;
+  font-weight: 400;
+  font-size: 16px;
+  pointer-events: none;
+}
+.date-field input:focus + .date-display {
+  display: none;
+}
+@media (max-width: 540px) {
+  .filters .date-display { font-size: 14px; padding-inline: 8px; }
+}
+@media (forced-colors: active) {
+  .date-display { display: none; }
+}
+.date-display::before {
+  content: attr(data-formatted-date);
 }

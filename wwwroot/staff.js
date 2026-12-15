@@ -6,6 +6,7 @@ import {
   clock,
   fill,
   range,
+  setDate,
   note,
   renderTimes,
 } from "./common.js";
@@ -43,8 +44,8 @@ function signIn(user) {
   el("demoHint").hidden = !user.guest;
   note("session", user.username);
   el("filters").reset();
-  el("from").value = catalog.today;
-  el("to").value = catalog.lastDate;
+  setDate("from", catalog.today);
+  setDate("to", catalog.lastDate);
   el("reason").readOnly = user.guest;
   el("reason").value = user.guest ? "Blocked in the demo" : "";
   note("blockMsg");
@@ -110,12 +111,12 @@ function row(item) {
         pretty(item.startsAt) +
         " · " +
         clock(item.startsAt) +
-        " MT",
+        " IST",
     );
     note("changeMsg");
     el("check").showModal();
   };
-  const labels = ["Client", "Session", "Advisor", "Date", "Status", ""];
+  const labels = ["Client", "Session", "Advisor", "Date (IST)", "Status", ""];
   const values = [
     client,
     catalog.services.find((s) => s.id === item.serviceId).name,
@@ -181,7 +182,7 @@ el("remove").onclick = async () => {
 };
 function blockLine(block) {
   const div = node("div", null, "row block");
-  div.append(node("div", clock(block.startsAt) + " · " + block.reason));
+  div.append(node("div", clock(block.startsAt) + " IST · " + block.reason));
   if (block.canRelease) {
     const btn = node("button", "Release", "link");
     btn.onclick = async () => {

@@ -15,7 +15,8 @@ def check(page, label):
     page.evaluate("document.fonts.ready")
     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"), label
     if output:
-        page.screenshot(path=str(Path(output) / (label + ".png")))
+        page.screenshot(path=str(Path(output) / (label + ".png")),
+                        full_page=label.startswith(("booking", "dashboard", "availability")))
     if axe:
         if not page.evaluate("typeof axe !== 'undefined'"):
             page.evaluate(Path(axe).read_text() + "\n;true")
@@ -27,7 +28,8 @@ def check(page, label):
     print("Checked", label, flush=True)
 
 def journey(browser, width, height):
-    page = browser.new_page(bypass_csp=bool(axe), viewport=dict(width=width, height=height), timezone_id="Asia/Kolkata",
+    page = browser.new_page(bypass_csp=bool(axe), viewport=dict(width=width, height=height), locale="en-IN",
+                            timezone_id="Asia/Kolkata" if width == 1440 else "Pacific/Honolulu",
                             permissions=["clipboard-read", "clipboard-write"])
     page.set_default_timeout(6000)
     page.on("pageerror", lambda e: errors.append(str(e)))
@@ -41,6 +43,8 @@ def journey(browser, width, height):
     date = str(date)
     key = str(width)
     page.goto(base, wait_until="networkidle")
+    expect(page.locator("#next")).to_contain_text("IST")
+    assert catalog["timezone"] == "Asia/Kolkata"
     check(page, "home"+key)
     page.get_by_role("link", name="Explore services").click()
     page.locator("summary").first.click()
@@ -57,14 +61,19 @@ def journey(browser, width, height):
     with page.expect_response(lambda r: "/availability?" in r.url and date in r.url):
         page.get_by_label("Date", exact=True).fill(date)
     page.locator("#times button:enabled").first.press("Enter")
-    page.get_by_label("Full name").fill("Rémy Doe")
-    page.get_by_label("Email address").fill("remy@example.com")
+    page.get_by_label("Full name").fill("Aditi Roy")
+    page.get_by_label("Email address").fill("aditi@example.com")
+    expect(page.locator("#hour")).to_have_text("9:00 am IST")
+    selected_day = dt.date.fromisoformat(date)
+    expect(page.locator("#when")).to_contain_text(f"{selected_day.day} ")
+    assert str(selected_day.year) in page.locator(".date-display").first.get_attribute("data-formatted-date")
     check(page, "booking"+key)
     page.get_by_role("button", name="Confirm booking").click()
     page.get_by_role("button", name="Copy reference").click()
     reference = page.locator("#reference").input_value()
     assert len(reference) == 32
     expect(page.locator("#copied")).to_have_text("Reference copied.")
+    expect(page.locator("#summary")).to_contain_text("9:00 am IST")
     check(page, "receipt"+key)
     if width < 821:
         page.get_by_role("button", name="Toggle navigation").click()
@@ -84,6 +93,7 @@ def journey(browser, width, height):
     expect(page.locator("#rows tr").first).to_be_visible()
     page.reload(wait_until="networkidle")
     expect(page.locator("#rows tr").first).to_be_visible()
+    expect(page.locator("#desk .row").first).to_contain_text("Indian Standard Time")
     check(page, "dashboard"+key)
     page.locator("#status").select_option("active")
     with page.expect_response(lambda r: "status=active" in r.url):

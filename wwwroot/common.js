@@ -51,10 +51,11 @@ export async function api(path, data) {
   }
   return json;
 }
+// Slot values already contain IST wall time. Format the date without applying the device offset.
 export const day = (d) => new Date(d + "T12:00:00Z");
 export const pretty = (d) =>
   d
-    ? day(d.slice(0, 10)).toLocaleDateString("en-US", {
+    ? day(d.slice(0, 10)).toLocaleDateString("en-IN", {
         weekday: "short",
         month: "short",
         day: "numeric",
@@ -71,12 +72,37 @@ export function fill(id, items, all = false) {
     ...items.map((i) => new Option(i.name, i.id)),
   );
 }
+// Keep the native picker and keyboard editing, with an unambiguous date at rest.
+const dateFormat = new Intl.DateTimeFormat("en-IN", {
+  day: "numeric", month: "short", year: "numeric", timeZone: "UTC",
+});
+function showDate(input) {
+  input.nextElementSibling.dataset.formattedDate = input.value
+    ? dateFormat.format(day(input.value))
+    : "Select date";
+}
+for (const input of document.querySelectorAll('input[type="date"]')) {
+  const holder = node("span", null, "date-field");
+  const display = node("span", null, "date-display");
+  display.setAttribute("aria-hidden", "true");
+  display.append(icon("calendar"));
+  input.before(holder);
+  holder.append(input, display);
+  showDate(input);
+  input.addEventListener("input", () => showDate(input));
+  input.addEventListener("blur", () => showDate(input));
+}
+export function setDate(id, value) {
+  const input = el(id);
+  input.value = value;
+  showDate(input);
+}
 export function range(id, catalog) {
   Object.assign(el(id), {
     min: catalog.today,
     max: catalog.lastDate,
-    value: catalog.today,
   });
+  setDate(id, catalog.today);
 }
 export function renderTimes(target, slots, onPick) {
   const root = el(target);

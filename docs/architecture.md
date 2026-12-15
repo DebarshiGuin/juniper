@@ -4,6 +4,10 @@
 
 Juniper schedules one advisor per appointment at one location. The customer and staff interfaces both read availability from the same ASP.NET Core application. Staff can reserve time for a break using the same underlying resource that a customer books.
 
+## Scheduling in India
+
+All visitors and staff see the Kolkata calendar. The API converts UTC to Indian Standard Time using `Asia/Kolkata` on Linux and `India Standard Time` on Windows. It compares the resulting clock time against the stored slot. A slot such as `09:30` always means 9:30 am IST, even on a phone abroad. The browser formats dates using `en-IN` and does not convert the slot a second time. Creation timestamps remain UTC.
+
 ## When two requests overlap
 
 ```mermaid

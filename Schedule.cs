@@ -55,8 +55,8 @@ class Schedule(DbContextOptions<Schedule> options) : DbContext(options)
     {
         var today = Calendar.Now.Date;
         if (await Reservations.AnyAsync(x => x.Sample && x.Start >= today)) return;
-        var names = new[] { "Rory Lane", "Ada Finch", "Jamie Shah", "Miles West",
-            "Morgan Bell", "Hugo Park", "Sam Grey", "Leah Green", "Drew Wu" };
+        var names = new[] { "Ananya Roy", "Kabir Khan", "Meera Iyer", "Rohan Das",
+            "Zoya Ali", "Arjun Nair", "Ishita Sen", "Kavya Shah", "Aman Singh" };
         var day = today;
         for (int i = 0; i < names.Length; i++)
         {
@@ -71,18 +71,20 @@ class Schedule(DbContextOptions<Schedule> options) : DbContext(options)
 
 static class Calendar
 {
-    public const string Zone = "America/Edmonton";
-    static readonly TimeZoneInfo Local = TimeZoneInfo.FindSystemTimeZoneById(Zone);
+    public const string Zone = "Asia/Kolkata";
+    // Reservations store local clock readings. Never use the hosting server's local zone.
+    static readonly TimeZoneInfo Local = TimeZoneInfo.FindSystemTimeZoneById(
+        OperatingSystem.IsWindows() ? "India Standard Time" : Zone);
     public static DateTime Now => TimeZoneInfo.ConvertTimeFromUtc(DateTime.UtcNow, Local);
     public static readonly Option[] Services = [
-        new(1, "First consultation", "Bring a question or an early idea. We’ll narrow it down and decide where to start."),
-        new(2, "Strategy session", "Compare your options, weigh the trade-offs and turn a decision into a practical plan."),
-        new(3, "Progress review", "Look back at what worked, talk through a setback and adjust your next steps.")
+        new(1, "First consultation", "Starting a home bakery or a small shop? Identify your first customers and plan a trial sale."),
+        new(2, "Strategy session", "Compare selling on a marketplace with taking orders directly on WhatsApp. Work out the costs for each."),
+        new(3, "Progress review", "Review recent orders, repeat customers and expenses. Pick one change to try next month.")
     ];
     public static readonly Option[] Advisors = [
-        new(1, "Nora Wells", "Nora helps founders sort through early ideas and choose a starting point."),
-        new(2, "Eli Chen", "Eli works through complex decisions by breaking them into smaller, testable steps."),
-        new(3, "Maya Patel", "Maya helps teams set realistic milestones and make sense of the results.")
+        new(1, "Nandini Sen", "Nandini helps first-time founders test a business idea with customers in their neighbourhood."),
+        new(2, "Arjun Mehta", "Arjun works with independent retailers on pricing, delivery costs and online orders."),
+        new(3, "Farah Khan", "Farah helps small teams track repeat orders and plan for busy periods such as Durga Puja.")
     ];
     public static bool Known(int id) => Advisors.Any(x => x.Id == id);
     public static bool Weekday(DateTime day) => day.DayOfWeek is not (DayOfWeek.Saturday or DayOfWeek.Sunday);

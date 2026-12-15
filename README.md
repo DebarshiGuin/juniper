@@ -1,7 +1,7 @@
 <div align="center">
   <img src="wwwroot/assets/mark.svg" width="52" alt="">
   <h1>Juniper</h1>
-  <p><strong>Appointment booking and staff scheduling for a small advisory practice</strong></p>
+  <p><strong>Appointment booking and staff scheduling for a Kolkata advisory practice</strong></p>
   <p>
     <a href="https://github.com/DebarshiGuin/juniper/actions/workflows/ci.yml"><img alt="Build, test and deployment status" src="https://github.com/DebarshiGuin/juniper/actions/workflows/ci.yml/badge.svg?branch=main"></a>
     <img alt="ASP.NET Core 10" src="https://img.shields.io/badge/ASP.NET_Core-10-512BD4?style=flat">
@@ -17,7 +17,7 @@
 
 Visitors can choose an advisor, book a 30-minute appointment and cancel with a private reference. Staff manage appointments and block time on the same calendar.
 
-**Try the demo** · [Book a session](https://juniper.doasp.net/#booking) using fictional details such as `visitor@example.com`. Times are shown in Alberta local time. Save the reference on the confirmation screen, then [cancel the booking](https://juniper.doasp.net/#manage) to free the slot. The demo sends no email.
+**Try the demo** · [Book a session](https://juniper.doasp.net/#booking) using fictional details such as `visitor@example.com`. Times are shown in Indian Standard Time (IST, UTC+05:30). Save the reference on the confirmation screen, then [cancel the booking](https://juniper.doasp.net/#manage) to free the slot. The demo sends no email.
 
 ![Juniper home page with the next available appointment and a link to choose a time](docs/images/home.png)
 
@@ -44,7 +44,7 @@ If two people choose the same slot, the database accepts one reservation. The AP
 | Concurrent bookings | Customer appointments and staff blocks use one filtered unique index on advisor and start time. Cancelling frees the slot and preserves the record. |
 | Account-free cancellation | The server issues a random 128-bit reference, stores its SHA-256 digest and supports repeat cancellation without affecting a later booking. |
 | Staff access | A one-hour session cookie, authorization checks and a required header protect staff actions. Guest mode masks visitor names and email addresses. |
-| Time zones | Scheduling uses Alberta wall time. The server converts the current instant to `America/Edmonton`. Browser tests run in `Asia/Kolkata` to catch unwanted date conversions. |
+| Time zones | All slots use `Asia/Kolkata`. Desktop tests run in India and mobile tests simulate a device in Honolulu to catch date shifts. |
 
 The frontend uses HTML, CSS and JavaScript modules. ASP.NET Core Minimal APIs serve the interface and JSON endpoints from one origin. Entity Framework Core supports SQLite for local development and SQL Server for hosting.
 
@@ -100,4 +100,4 @@ Run the API suite first to build the Release binaries. The tests require Python 
 
 ## License and credits
 
-[MIT](LICENSE). Juniper reimplements scheduling workflows from Prairie Bookings. The original license notice is retained. [Photography and font credits](docs/assets.md).
+[MIT](LICENSE). Juniper reimplements scheduling workflows from Prairie Bookings. The original license notice is retained. [Illustration and font credits](docs/assets.md).

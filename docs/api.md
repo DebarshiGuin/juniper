@@ -2,7 +2,7 @@
 
 [Project overview](../README.md) · [Reservation design](architecture.md)
 
-All endpoints are relative to the site origin. POST requests accept JSON. Times use the Alberta local clock without a UTC suffix. A date is an ISO calendar date. The window runs from today through 30 days ahead, weekdays from 09:00 to 16:30 inclusive.
+All endpoints are relative to the site origin. POST requests accept JSON. Times use Indian Standard Time (`Asia/Kolkata`, UTC+05:30) without a UTC suffix. A date is an ISO calendar date. The window runs from today through 30 days ahead, weekdays from 09:00 to 16:30 inclusive.
 
 ## Customer routes
 

@@ -71,8 +71,13 @@ def app(database, demo=False, port=None):
 
 def verify(url, db, demo):
     user, admin, guest = (Client(url) for _ in range(3))
+    ist = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
+    before = datetime.datetime.now(ist).date()
     catalog = user.call("catalog")
-    assert catalog["demo"] == demo and catalog["timezone"] == "America/Edmonton"
+    today = datetime.date.fromisoformat(catalog["today"])
+    assert before <= today <= datetime.datetime.now(ist).date()
+    assert catalog["lastDate"] == str(today + datetime.timedelta(days=30))
+    assert catalog["demo"] == demo and catalog["timezone"] == "Asia/Kolkata"
     assert len(catalog["services"]) == len(catalog["providers"]) == 3
     date = datetime.date.fromisoformat(catalog["today"]) + datetime.timedelta(days=7)
     while date.weekday() >= 5:
@@ -80,9 +85,11 @@ def verify(url, db, demo):
     slots = f"availability?providerId=2&date={date}"
     times = user.call(slots)["slots"]
     assert len(times) == 16
+    assert times[0]["startsAt"] == f"{date}T09:00:00"
+    assert times[-1]["startsAt"] == f"{date}T16:30:00"
     time1 = times[0]["startsAt"]
     request = dict(providerId=2, serviceId=3, startsAt=time1,
-                   customerName="Sample Client", email="visitor@example.com")
+                   customerName="Diya Mukherjee", email="visitor@example.com")
     user.call("bookings", {**request, "startsAt": str(date)+"T12:15:00"}, 400)
     user.call("bookings", {**request, "email": "invalid"}, 400)
     query = f"staff/appointments?from={date}&to={date}&status=active"

@@ -1,13 +1,13 @@
-# Juniper assets
+# Juniper artwork and typography
 
-The wordmark, leaf symbol and line icons were drawn for this project. The people in the photographs illustrate a fictional business. They do not represent the advisors.
+The illustrations, wordmark, leaf symbol, border and line icons were drawn for Juniper. The Kolkata scenes use terracotta, marigold and deep teal throughout the booking and staff pages. All artwork and fonts are served locally.
 
-| Served file | Pexels source |
-|---|---|
-| meeting.jpg | [Photo 3184338](https://www.pexels.com/photo/3184338/) |
-| studio.jpg | [Photo 3184360](https://www.pexels.com/photo/3184360/) |
-| intro.jpg | [Photo 3184465](https://www.pexels.com/photo/3184465/) |
-| strategy.jpg | [Photo 3184639](https://www.pexels.com/photo/3184639/) |
-| review.jpg | [Photo 3184460](https://www.pexels.com/photo/3184460/) |
+| Artwork | Scene |
+| --- | --- |
+| [Home](../wwwroot/assets/meeting.jpg) | A yellow taxi by the Hooghly, with Howrah Bridge at sunset |
+| [About](../wwwroot/assets/studio.jpg) | Chai and a notebook on a verandah |
+| [First consultation](../wwwroot/assets/intro.jpg) | Two clay cups of chai |
+| [Strategy](../wwwroot/assets/strategy.jpg) | Kites over the rooftops |
+| [Review](../wwwroot/assets/review.jpg) | An open ledger beside a terracotta pot |
 
-[The Pexels license](https://www.pexels.com/license/) applies to the stock photography. Photos are served locally at 1400 pixels wide. DM Sans and Instrument Serif were obtained as WOFF2 files via Fontsource. Their SIL Open Font License notices are included in wwwroot/assets.
+DM Sans and Instrument Serif were obtained as WOFF2 files via Fontsource. Their SIL Open Font License notices are included in wwwroot/assets. All names and business profiles are fictional.

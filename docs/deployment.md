@@ -2,6 +2,12 @@
 
 One workflow in `.github/workflows/ci.yml` tests pull requests and releases successful commits from `main`. GitHub runs the build. MonsterASP.NET receives the published application via Microsoft Web Deploy. Leave the control panel’s separate Git deploy feature off to avoid competing deployments.
 
+## Updating an existing deployment
+
+Keep the existing database, environment variables and GitHub secrets. Reservation and block times are stored without offsets. This edition interprets those same dates and clock readings as IST. It does not move bookings to preserve absolute instants. Advisor IDs stay the same but the displayed profiles have changed. Review any real future appointments and blocks before switching. No schema change is needed.
+
+After publishing, confirm that `/api/catalog` returns `Asia/Kolkata` and check the displayed date against the current date in India.
+
 ## 1. Prepare the website once
 
 In the [MonsterASP.NET dashboard](https://admin.monsterasp.net/) create a Free website, choose a subdomain, select Europe and choose **My own application**. Keep the assigned hostname. In **Databases** create a new Free SQL Server database in Europe. Use a dedicated, empty database for this app.
