@@ -1,4 +1,4 @@
-        name: Juniper CI and deploy
+name: Juniper CI and deploy
 
 on:
   push:
@@ -22,18 +22,23 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
+
       - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: '10.0.x'
+
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
+
       - name: Build and check bookings, staff access and data integrity
         run: python tests/integration.py
+
       - name: Install Chromium tests
         run: |
           python -m pip install playwright
           python -m playwright install --with-deps chromium
+
       - name: Test desktop and mobile journeys
         run: python tests/browser.py
 
@@ -42,9 +47,11 @@ jobs:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: windows-2025
     timeout-minutes: 20
+
     defaults:
       run:
         shell: pwsh
+
     steps:
       - name: Verify Web Deploy settings
         env:
@@ -55,51 +62,89 @@ jobs:
         run: |
           foreach ($key in 'WEBSITE_NAME','SERVER_COMPUTER_NAME','SERVER_USERNAME','SERVER_PASSWORD') {
             if ([string]::IsNullOrWhiteSpace([Environment]::GetEnvironmentVariable($key))) {
-              throw "Missing GitHub Actions secret $key. Follow docs/deployment.md, then run this workflow on main."
+              throw "Missing GitHub Actions secret $key."
             }
           }
+
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
+
       - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: '10.0.x'
+
       - name: Publish ASP.NET Core for IIS
         run: |
           $out = Join-Path $env:RUNNER_TEMP 'juniper-web'
+
           dotnet publish Juniper.csproj -c Release -o $out -p:UseAppHost=false
-          if ($LASTEXITCODE -ne 0) { throw 'dotnet publish failed.' }
-          foreach ($file in 'Juniper.dll','web.config','wwwroot/index.html','wwwroot/staff.html') {
-            if (!(Test-Path (Join-Path $out $file) -PathType Leaf)) { throw "Missing output file $file" }
+
+          if ($LASTEXITCODE -ne 0) {
+            throw 'dotnet publish failed.'
           }
-          if (Test-Path (Join-Path $out 'App_Data')) { throw 'App_Data must stay on the server.' }
+
+          foreach ($file in 'Juniper.dll','web.config','wwwroot/index.html','wwwroot/staff.html') {
+            if (!(Test-Path (Join-Path $out $file) -PathType Leaf)) {
+              throw "Missing output file $file"
+            }
+          }
+
+          if (Test-Path (Join-Path $out 'App_Data')) {
+            throw 'App_Data must stay on the server.'
+          }
+
           $unsafe = Get-ChildItem -LiteralPath $out -Recurse -Force -File |
-            Where-Object { $_.Name -match '(?i)\.db($|-)|\.sqlite\d*$|\.publishsettings$|^\.env($|\.)|^staff-password\.txt$|^appsettings\.Production\.json$' }
-          if ($unsafe) { throw 'Unexpected local database, credentials or server configuration in publish output.' }
+            Where-Object {
+              $_.Name -match '(?i)\.db($|-)|\.sqlite\d*$|\.publishsettings$|^\.env($|\.)|^staff-password\.txt$|^appsettings\.Production\.json$'
+            }
+
+          if ($unsafe) {
+            throw 'Unexpected local database, credentials or server configuration in publish output.'
+          }
+
       - name: Locate Microsoft Web Deploy
         run: |
           function Find-WebDeployClient {
             foreach ($root in $env:ProgramFiles, [Environment]::GetFolderPath('ProgramFilesX86')) {
               foreach ($version in 'V4','V3') {
                 $exe = Join-Path $root "IIS\Microsoft Web Deploy $version\msdeploy.exe"
-                if (Test-Path -LiteralPath $exe -PathType Leaf) { return $exe }
+
+                if (Test-Path -LiteralPath $exe -PathType Leaf) {
+                  return $exe
+                }
               }
             }
           }
+
           $exe = Find-WebDeployClient
+
           if (!$exe) {
             $installer = Join-Path $env:RUNNER_TEMP 'webdeploy.msi'
+
             Invoke-WebRequest -Uri 'https://download.microsoft.com/download/webdeploy_amd64_en-US.msi' -OutFile $installer
+
             $signature = Get-AuthenticodeSignature $installer
+
             if ($signature.Status -ne 'Valid' -or $signature.SignerCertificate.Subject -notmatch 'O=Microsoft Corporation,') {
               throw 'Web Deploy installer failed Microsoft signature verification.'
             }
+
             $setup = Start-Process msiexec.exe -ArgumentList "/i ""$installer"" /qn /norestart" -Wait -PassThru
-            if ($setup.ExitCode -notin 0,3010) { throw "Web Deploy installation failed with code $($setup.ExitCode)." }
+
+            if ($setup.ExitCode -notin 0,3010) {
+              throw "Web Deploy installation failed with code $($setup.ExitCode)."
+            }
+
             $exe = Find-WebDeployClient
           }
-          if (!$exe) { throw 'Microsoft Web Deploy client unavailable on runner.' }
+
+          if (!$exe) {
+            throw 'Microsoft Web Deploy client unavailable on runner.'
+          }
+
           "MSDEPLOY_EXE=$exe" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+
       - name: Deploy to MonsterASP.NET
         env:
           WEBSITE_NAME: ${{ secrets.WEBSITE_NAME }}
@@ -110,21 +155,30 @@ jobs:
           $site = $env:WEBSITE_NAME.Trim()
           $login = $env:SERVER_USERNAME.Trim()
           $server = $env:SERVER_COMPUTER_NAME.Trim().TrimEnd('/')
+
           if ($site -notmatch '^site[0-9]+$' -or $login -notmatch '^[a-zA-Z0-9_.@-]+$') {
-            throw 'Use the Site ID and login shown in Visual Studio access. Check docs/deployment.md.'
+            throw 'Invalid website ID or Web Deploy username.'
           }
+
           if ($server -notmatch '^https://[a-zA-Z0-9.-]+:8172(?:/msdeploy\.axd(?:\?site=site[0-9]+)?)?$') {
-            throw 'Use the HTTPS deployment server with port 8172, as documented in docs/deployment.md.'
+            throw 'Invalid Web Deploy server URL. Check port 8172.'
           }
+
           $url = ([Uri]$server).GetLeftPart([System.UriPartial]::Authority) + "/msdeploy.axd?site=$site"
+
           $password = $env:SERVER_PASSWORD
+
           if ($password.Contains("'")) {
-            if ($password.Contains('"')) { throw 'Web Deploy cannot quote this password. Generate a new Web Deploy password.' }
+            if ($password.Contains('"')) {
+              throw 'Generate a new Web Deploy password without mixed quotation marks.'
+            }
             $quoted = '"' + $password + '"'
           } else {
             $quoted = "'" + $password + "'"
           }
+
           $out = Join-Path $env:RUNNER_TEMP 'juniper-web'
+
           $options = @(
             '-verb:sync'
             "-source:contentPath='$out'"
@@ -138,6 +192,11 @@ jobs:
             '-retryAttempts:3'
             '-retryInterval:3000'
           )
+
           & $env:MSDEPLOY_EXE @options
-          if ($LASTEXITCODE -ne 0) { throw "Web Deploy failed with exit code $LASTEXITCODE. See docs/deployment.md." }
+
+          if ($LASTEXITCODE -ne 0) {
+            throw "Web Deploy failed with exit code $LASTEXITCODE."
+          }
+
           "Published commit $env:GITHUB_SHA to MonsterASP.NET." | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append
